@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 3rd Anniversary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {            
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            top: 100vh;
+            color: #ffb3c6;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: floatUp 15s linear infinite, sway 3s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            to {
+                top: -10vh;
+            }
+        }
+        @keyframes sway {
+            from { transform: translateX(-20px); }
+            to { transform: translateX(20px); }
+        }
+
+        /* Polaroid Styles */
+        .polaroid {
+            background: #fff;
+            padding: 1rem 1rem 3rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 10;
+        }
+        .polaroid:nth-child(odd) {
+            transform: rotate(-3deg);
+        }
+        .polaroid:nth-child(even) {
+            transform: rotate(4deg);
+        }
+        .polaroid:nth-child(3n) {
+            transform: rotate(-2deg);
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Fade in animation for Q&A */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-rose-50 text-gray-800 antialiased relative">
+
+    <!-- Intro / Lock Screen -->
+    <div id="intro-screen" class="fixed inset-0 z-[100] bg-rose-50 flex flex-col justify-center items-center px-4 transition-opacity duration-1000">
+        <h1 class="cursive text-5xl md:text-7xl text-rose-500 mb-8 text-center drop-shadow-sm">A Little Gift For You</h1>
+        <div class="bg-white/80 backdrop-blur-md p-6 md:p-8 rounded-2xl shadow-lg border border-rose-100 text-center max-w-sm w-full">
+            <p class="text-gray-600 mb-4 font-medium">Please enter the password to unlock your memories</p>
+            <input type="password" id="password-input" class="w-full px-4 py-3 rounded-xl border-2 border-rose-200 focus:border-rose-400 focus:outline-none mb-4 text-center text-lg tracking-widest" placeholder="Password">
+            <button onclick="checkPassword()" class="w-full bg-rose-400 hover:bg-rose-500 text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-md">Open</button>
+            <p id="password-error" class="text-red-500 mt-3 text-sm font-medium h-5 opacity-0 transition-opacity">Incorrect password bacchu!</p>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center text-sm md:text-base">
+            <div class="font-bold text-rose-500 text-xl cursive">You & Me</div>
+            <div class="space-x-4 md:space-x-6">
+                <a href="#home" class="hover:text-rose-500 transition-colors">Home</a>
+                <a href="#journey" class="hover:text-rose-500 transition-colors">Our Journey</a>
+                <a href="#qna" class="hover:text-rose-500 transition-colors">Q&A Game</a>
+                <a href="#letter" class="hover:text-rose-500 transition-colors">Love Letter</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20 relative z-10">
+        <div class="max-w-3xl mx-auto">
+            <div class="inline-block bg-white/80 backdrop-blur-sm px-6 py-2 rounded-full border border-rose-200 text-rose-600 font-medium tracking-wide mb-6 shadow-sm">
+                Since December 3rd, 2023 at 2:38 AM
+            </div>
+            <h2 class="cursive text-3xl md:text-5xl text-rose-400 mb-4">Happy 3rd Anniversary, My Love</h2>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-gray-800 serif leading-tight">
+                Three Years of <br><span class="text-gradient">Beautiful Moments</span>
+            </h1>
+            
+            <div class="relative max-w-2xl mx-auto mb-8 p-6 md:p-8 bg-white/60 backdrop-blur-sm rounded-2xl border border-rose-100 shadow-sm">
+                <svg class="w-8 h-8 absolute top-4 left-4 text-rose-300 opacity-50" fill="currentColor" viewBox="0 0 32 32">
+                    <path d="M10 16c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6v14h-6v-8zm16 0c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6v14h-6v-8z"></path>
+                </svg>
+                <p class="text-lg md:text-xl text-gray-700 italic serif leading-relaxed relative z-10 pt-2">
+                    "Firstly Thank you bacchu for choosing me and I love you 💕.......aaj bhi muje vo din ache yaad h, that You were looking so gorgeous standing under that tree with white flowers and wearing that rani pink colour suit and you had for the first time put on the makeup. Ache se nhi hua tha but you were looking cute bacchu ❤️"
+                </p>
+            </div>
+
+            <p class="text-md md:text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
+                Every second with you has been a dream come true. Here is a celebration of the day we met, and all the magical days since.
+            </p>
+            
+            <!-- Counter -->
+            <div class="bg-white/60 backdrop-blur-sm p-6 md:p-8 rounded-3xl shadow-xl inline-block border border-rose-100">
+                <h3 class="uppercase tracking-widest text-sm text-rose-400 font-semibold mb-4">Time Since We Met</h3>
+                <div class="flex gap-4 md:gap-8 justify-center items-center text-center" id="counter">
+                    <div class="flex flex-col">
+                        <span id="days" class="text-4xl md:text-5xl font-light text-gray-800 serif">00</span>
+                        <span class="text-xs uppercase tracking-wider text-gray-500 mt-1">Days</span>
+                    </div>
+                    <span class="text-3xl font-light text-rose-300">:</span>
+                    <div class="flex flex-col">
+                        <span id="hours" class="text-4xl md:text-5xl font-light text-gray-800 serif">00</span>
+                        <span class="text-xs uppercase tracking-wider text-gray-500 mt-1">Hours</span>
+                    </div>
+                    <span class="text-3xl font-light text-rose-300">:</span>
+                    <div class="flex flex-col">
+                        <span id="minutes" class="text-4xl md:text-5xl font-light text-gray-800 serif">00</span>
+                        <span class="text-xs uppercase tracking-wider text-gray-500 mt-1">Mins</span>
+                    </div>
+                    <span class="text-3xl font-light text-rose-300 hidden md:inline">:</span>
+                    <div class="flex flex-col hidden md:flex">
+                        <span id="seconds" class="text-4xl md:text-5xl font-light text-gray-800 serif">00</span>
+                        <span class="text-xs uppercase tracking-wider text-gray-500 mt-1">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auto-playing Slideshow -->
+            <div class="mt-12 md:mt-16 max-w-sm md:max-w-md mx-auto relative h-[400px] md:h-[500px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white z-20">
+                <div id="slideshow-container" class="w-full h-full relative">
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83164ba?w=600&q=80" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100">
+                    <img src="https://images.unsplash.com/photo-1520113106364-7f61c360c410?w=600&q=80" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+                    <img src="https://images.unsplash.com/photo-1519335555416-248166c3a6c5?w=600&q=80" class="slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="journey" class="py-20 bg-white relative z-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="cursive text-4xl text-rose-400 mb-2">How it started</h2>
+                <h3 class="text-3xl md:text-4xl font-bold serif text-gray-800">Our Journey</h3>
+            </div>
+            
+            <div class="relative border-l-2 border-rose-200 ml-4 md:ml-auto md:border-l-0">
+                <!-- Vertical Line (Desktop) -->
+                <div class="hidden md:block absolute w-0.5 bg-rose-200 h-full left-1/2 transform -translate-x-1/2"></div>
+                
+                <!-- Timeline Item 1 -->
+                <div class="mb-10 flex flex-col md:flex-row justify-between items-center w-full relative">
+                    <div class="absolute w-4 h-4 rounded-full bg-rose-400 -left-2.5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white"></div>
+                    <div class="w-full md:w-5/12 pl-6 md:pl-0 md:text-right pr-0 md:pr-8">
+                        <span class="text-rose-500 font-semibold tracking-wider text-sm uppercase">The Beginning</span>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2 serif">How It Started</h4>
+                        <p class="text-gray-600 text-sm mb-3">In the beginning, it was just a random text message of two friends who were talking on Instagram one Saturday night and suddenly they confessed to each other.</p>
+                        <div class="inline-block p-2 bg-white rounded-lg shadow-md transform rotate-2">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=300&q=80" alt="Instagram Days" class="w-48 h-32 object-cover rounded">
+                            <p class="text-xs text-gray-400 mt-1 italic">Use Page 10 from IMG-20261003-WA0029.pdf</p>
+                        </div>
+                    </div>
+                    <div class="hidden md:block w-5/12"></div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="mb-10 flex flex-col md:flex-row justify-between items-center w-full relative">
+                    <div class="absolute w-4 h-4 rounded-full bg-rose-400 -left-2.5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white"></div>
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="w-full md:w-5/12 pl-6 md:pl-8">
+                        <span class="text-rose-500 font-semibold tracking-wider text-sm uppercase">July 27, 2024</span>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2 serif">Our First Date</h4>
+                        <p class="text-gray-600 text-sm mb-3">We both were nervous and excited, butterflies in stomach and endless conversation and I firmly hold your waist and asked you to sit on the scooty so we can go to Company Garden and have some time together.</p>
+                        <div class="inline-block p-2 bg-white rounded-lg shadow-md transform -rotate-2">
+                            <img src="https://images.unsplash.com/photo-1519335555416-248166c3a6c5?w=300&q=80" alt="Company Garden" class="w-48 h-32 object-cover rounded">
+                            <p class="text-xs text-gray-400 mt-1 italic">Use Page 5 from IMG-20261003-WA0029.pdf</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="mb-10 flex flex-col md:flex-row justify-between items-center w-full relative">
+                    <div class="absolute w-4 h-4 rounded-full bg-rose-400 -left-2.5 md:left-1/2 md:transform md:-translate-x-1/2 border-4 border-white"></div>
+                    <div class="w-full md:w-5/12 pl-6 md:pl-0 md:text-right pr-0 md:pr-8">
+                        <span class="text-rose-500 font-semibold tracking-wider text-sm uppercase">Special Memory</span>
+                        <h4 class="text-xl font-bold text-gray-800 mt-1 mb-2 serif">Our Special Memory</h4>
+                        <p class="text-gray-600 text-sm mb-3">Our first date only on which we just fell into each other arms and expressed what we feel about each other.</p>
+                        <div class="inline-block p-2 bg-white rounded-lg shadow-md transform rotate-1">
+                            <img src="https://images.unsplash.com/photo-1518599904199-0ca897819ddb?w=300&q=80" alt="Special Memory" class="w-48 h-32 object-cover rounded">
+                            <p class="text-xs text-gray-400 mt-1 italic">Use Page 20 from IMG-20261003-WA0029.pdf</p>
+                        </div>
+                    </div>
+                    <div class="hidden md:block w-5/12"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Q&A Section -->
+    <section id="qna" class="py-20 bg-rose-100/40 relative z-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="cursive text-4xl text-rose-400 mb-2">Play a little game</h2>
+                <h3 class="text-3xl md:text-4xl font-bold serif text-gray-800">Unlock Our Memories</h3>
+                <p class="text-gray-600 mt-4 max-w-xl mx-auto">Answer the questions correctly to unlock some of our most special moments together.</p>
+            </div>
+
+            <div class="flex flex-col space-y-8 max-w-2xl mx-auto" id="quiz-list-container">
+                <!-- Content will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter" class="py-24 bg-white relative z-10 flex items-center justify-center">
+        <div class="max-w-2xl w-full mx-4 relative">
+            <div class="absolute inset-0 bg-pink-100 rounded-[50%] blur-3xl opacity-50 transform -rotate-12 scale-110"></div>
+            
+            <div class="bg-rose-50/80 backdrop-blur-md p-8 md:p-14 rounded-2xl shadow-xl relative border border-rose-100">
+                <div class="text-center mb-8">
+                    <svg class="w-10 h-10 mx-auto text-rose-400 mb-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                    </svg>
+                    <h2 class="serif text-3xl text-gray-800">Meri Jaan,</h2>
+                </div>
+                
+                <div class="space-y-4 text-gray-700 leading-relaxed text-lg font-light">
+                    <p>
+                        Aisa lagta hai ki kal hi shayad hum mile the. Ab mujhe matlab yaad hi nahi aata hai ki meri life isse pehle kya hua karti thi jab tum isme nahi thi. Lekin ye jo waqt humne saath mein bitaya hai, ye meri life ke sabse pyaare pal rahe hain. Mera saath dene ke liye thank you bacchu 💕. Tumhari wo pyaari si smile, tumhari wo badi badi aankhein and that depth, hayeeeee! I don't know, kitni pyaari lagti ho tum. Tumhara wo cute sa gussa, tumhari wo pyaari si hansi and everything is just so adorable.
+                    </p>
+                    <p>
+                        Mera saath dene ke liye and everything jo bhi tumne mere liye kiya h aaj tak uske liye ....Thank you meri jaan💕. Aur mujhe dheere dheere karke har roz ek behtar insaan banane ke liye bhi thank you bacchu. I promise ki main tumhe har roz chunoonga. Har breath ke saath chunoonga. Har subah chunoonga, har shaam chunoonga.
+                    </p>
+                    <p>
+                        I love you, I love you, I love you and happy 3rd anniversary to you meri jaan. Main bata nahi sakta main tumse kitna pyaar karta hoon aur na hi main apne iss pyaar ko kuch words ya fir kisi stanza ke andar define kar sakta hai. I just know that I love you unconditionally and enourmously. I love you bacchu. I love you so muchhhhh ❤️.
+                    </p>
+                </div>
+                
+                <div class="mt-12 text-right">
+                    <p class="cursive text-4xl text-rose-500 transform -rotate-2 inline-block">Love, Shivang</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-rose-100 py-8 text-center relative z-10">
+        <p class="text-rose-800 text-sm font-medium">Made with ❤️ for my beautiful girlfriend</p>
+    </footer>
+
+    </div> 
+
+    <script>
+        function checkPassword() {
+            const input = document.getElementById('password-input').value;
+            const errorMsg = document.getElementById('password-error');
+            if (input === '021223') {
+                document.getElementById('intro-screen').classList.add('opacity-0');
+                setTimeout(() => {
+                    document.getElementById('intro-screen').classList.add('hidden');
+                    const mainContent = document.getElementById('main-content');
+                    mainContent.classList.remove('hidden');
+                    void mainContent.offsetWidth;
+                    mainContent.classList.remove('opacity-0');
+                }, 1000);
+            } else {
+                errorMsg.style.opacity = '1';
+                setTimeout(() => errorMsg.style.opacity = '0', 2000);
+            }
+        }
+
+        document.getElementById('password-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        const container = document.getElementById('hearts-container');
+        const heartSymbols = ['❤', '♥', '💕', '💖'];
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's, ' + (Math.random() * 2 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            
+            container.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 25000);
+        }
+
+        setInterval(createHeart, 800);
+        for(let i=0; i<15; i++) {
+            setTimeout(createHeart, Math.random() * 2000);
+        }
+
+        const pastDate = new Date('2023-12-03T02:38:00');
+
+        function updateCounter() {
+            const now = new Date();
+            const difference = now - pastDate;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((difference / 1000 / 60) % 60);
+            const seconds = Math.floor((difference / 1000) % 60);
+
+            document.getElementById('days').innerText = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter(); 
+        
+        const questions = [
+            {
+                question: "What was the first movie we ever watched together?",
+                options: ["Stree 2", "Deadpool and Wolverine", "Fighter", "Animal"],
+                correct: 1, 
+                img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                message: "Watching it with you made it a million times better. 🎬💖 (Image: Page 14 from PDF)"
+            },
+            {
+                question: "What was the first chocolate I ever gave you?",
+                options: ["KitKat", "Ferrero Rocher", "Dairy Milk Silk Oreo", "Toblerone"],
+                correct: 2, 
+                img: "https://images.unsplash.com/photo-1548883354-7622d03aca27?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                message: "Nothing could ever be as sweet as you, but I had to try! 🍫❤️ (Image: Page 17 from PDF)"
+            },
+            {
+                question: "Do you remember when we first kissed?",
+                options: ["Before the movie", "After the movie", "During the movie", "Not in the movie"],
+                correct: 2, 
+                img: "https://images.unsplash.com/photo-1518199266791-5375a83164ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                message: "The moment my heart completely skipped a beat. A memory I will cherish forever. 💋✨ (Image: Page 22 from PDF)"
+            },
+            {
+                question: "When did I send you your first letters?",
+                options: ["On your birthday", "Our first date", "Randomly on a Tuesday", "Valentine's Day"],
+                correct: 2, 
+                img: "https://images.unsplash.com/photo-1520113106364-7f61c360c410?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                message: "I didn't need a special occasion, I just had so much love to pour out on paper for you. 💌 (Image: Page 8 from PDF)"
+            }
+        ];
+
+        const quizListContainer = document.getElementById('quiz-list-container');
+
+        function renderQuestionsList() {
+            let html = '';
+            questions.forEach((q, qIndex) => {
+                let optionsHtml = '';
+                q.options.forEach((opt, optIndex) => {
+                    optionsHtml += `<button id="btn-${qIndex}-${optIndex}" onclick="checkAnswerInline(${qIndex}, ${optIndex})" class="w-full text-left p-4 mb-3 border-2 border-rose-100 rounded-xl hover:border-rose-300 hover:bg-rose-50 transition-all font-medium text-gray-700">${opt}</button>`;
+                });
+
+                html += `
+                    <div class="bg-white/80 backdrop-blur-md p-6 md:p-8 rounded-3xl shadow-xl border border-rose-100 w-full transition-all duration-500" id="card-${qIndex}">
+                        <span class="text-sm font-bold text-rose-400 uppercase tracking-widest mb-2 block text-center">Memory ${qIndex + 1}</span>
+                        <h3 class="text-xl md:text-2xl font-bold serif text-gray-800 mb-6 text-center">${q.question}</h3>
+                        <div id="options-container-${qIndex}" class="w-full">
+                            ${optionsHtml}
+                        </div>
+                        <p id="feedback-${qIndex}" class="text-rose-500 text-center font-medium mt-2 h-6 opacity-0 transition-opacity">Oops, try again! 💕</p>
+                        
+                        <div id="photo-reveal-${qIndex}" class="hidden mt-6 pt-6 border-t border-rose-100 flex-col items-center animate-fade-in">
+                            <h4 class="text-xl font-bold serif text-green-500 mb-6 text-center">You got it right! ✨</h4>
+                            <div class="polaroid transform scale-100 rotate-2 mb-6 max-w-[250px] mx-auto z-10">
+                                <img src="${q.img}" alt="Revealed Memory" class="w-full h-48 object-cover">
+                            </div>
+                            <p class="text-gray-700 italic text-center cursive text-2xl md:text-3xl">${q.message}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            quizListContainer.innerHTML = html;
+        }
+
+        function checkAnswerInline(qIndex, selectedIndex) {
+            const q = questions[qIndex];
+            const feedbackMsg = document.getElementById(`feedback-${qIndex}`);
+            
+            if (selectedIndex === q.correct) {
+                feedbackMsg.style.opacity = '0';
+                
+                q.options.forEach((opt, idx) => {
+                    const btn = document.getElementById(`btn-${qIndex}-${idx}`);
+                    btn.disabled = true;
+                    btn.classList.remove('hover:border-rose-300', 'hover:bg-rose-50', 'border-rose-100');
+                    if (idx === q.correct) {
+                        btn.classList.add('bg-green-100', 'border-green-400', 'text-green-800');
+                    } else {
+                        btn.classList.add('opacity-50', 'bg-gray-50', 'border-gray-200');
+                    }
+                });
+
+                const photoSection = document.getElementById(`photo-reveal-${qIndex}`);
+                photoSection.classList.remove('hidden');
+                photoSection.classList.add('flex');
+            } else {
+                feedbackMsg.style.opacity = '1';
+                setTimeout(() => {
+                    if (document.getElementById(`feedback-${qIndex}`)) {
+                        document.getElementById(`feedback-${qIndex}`).style.opacity = '0';
+                    }
+                }, 2000);
+            }
+        }
+
+        renderQuestionsList();
+        
+        const slides = document.querySelectorAll('.slide');
+        let currentSlideIndex = 0;
+
+        function nextSlide() {
+            if(slides.length === 0) return;
+            
+            slides[currentSlideIndex].classList.remove('opacity-100');
+            slides[currentSlideIndex].classList.add('opacity-0');
+            
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            
+            slides[currentSlideIndex].classList.remove('opacity-0');
+            slides[currentSlideIndex].classList.add('opacity-100');
+        }
+
+        setInterval(nextSlide, 3500);
+    </script>
+</body>
+</html>
